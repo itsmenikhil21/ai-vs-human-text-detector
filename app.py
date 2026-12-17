@@ -255,6 +255,18 @@ def render_result(result: AnalysisOutput, db_status: tuple[str, str] | None) -> 
     )
 
 
+def _set_sample_text(sample_text: str) -> None:
+    """Populate the text area via button callback before widget instantiation."""
+    st.session_state["text_input"] = sample_text
+
+
+def _clear_inputs() -> None:
+    """Clear text area and last result via button callback before widget instantiation."""
+    st.session_state["text_input"] = ""
+    st.session_state["last_result"] = None
+    st.session_state["last_db_status"] = None
+
+
 def render_detector_tab(
     db: DatabaseManager | None, model_choice: str, threshold: float
 ) -> None:
@@ -263,11 +275,19 @@ def render_detector_tab(
 
     btn_col1, btn_col2, btn_col3 = st.columns([1, 1, 3])
     with btn_col1:
-        if st.button("Load Sample Human Text", use_container_width=True):
-            st.session_state["text_input"] = SAMPLE_HUMAN_TEXT
+        st.button(
+            "Load Sample Human Text",
+            on_click=_set_sample_text,
+            args=(SAMPLE_HUMAN_TEXT,),
+            use_container_width=True,
+        )
     with btn_col2:
-        if st.button("Load Sample AI Text", use_container_width=True):
-            st.session_state["text_input"] = SAMPLE_AI_TEXT
+        st.button(
+            "Load Sample AI Text",
+            on_click=_set_sample_text,
+            args=(SAMPLE_AI_TEXT,),
+            use_container_width=True,
+        )
 
     text = st.text_area(
         f"Enter or paste English text ({MIN_WORD_COUNT} to {MAX_WORD_COUNT} words):",
@@ -278,13 +298,7 @@ def render_detector_tab(
 
     action_col1, action_col2, _ = st.columns([1, 1, 4])
     analyse_clicked = action_col1.button("Analyse", type="primary", use_container_width=True)
-    clear_clicked = action_col2.button("Clear", use_container_width=True)
-
-    if clear_clicked:
-        st.session_state["text_input"] = ""
-        st.session_state["last_result"] = None
-        st.session_state["last_db_status"] = None
-        st.rerun()
+    action_col2.button("Clear", on_click=_clear_inputs, use_container_width=True)
 
     if analyse_clicked:
         try:
