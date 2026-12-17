@@ -10,8 +10,9 @@ DB_PATH = DATA_DIR / "detector.db"
 SAMPLE_DATASET_PATH = DATA_DIR / "sample_dataset.csv"
 BASELINE_MODEL_PATH = MODELS_DIR / "baseline_tfidf_logreg.joblib"
 
-# Primary pretrained Transformer model (Synopsis Section 7.1)
-PRIMARY_MODEL_NAME = "openai-community/roberta-base-openai-detector"
+# Primary pretrained Transformer model (Synopsis Section 7.1: confirmed after testing
+# older GPT-2 detectors like roberta-base-openai-detector against modern AI text)
+PRIMARY_MODEL_NAME = "praful1/roberta-ai-detector"
 MAX_MODEL_TOKENS = 512
 CHUNK_CONTENT_TOKENS = 510  # Reserves 2 positions for <s> and </s>
 

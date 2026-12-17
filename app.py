@@ -109,7 +109,7 @@ def render_sidebar(db: DatabaseManager | None) -> tuple[str, float]:
             "TF-IDF + Logistic Regression (Baseline)",
         ],
         help=(
-            "Primary model uses Hugging Face 'roberta-base-openai-detector'. "
+            f"Primary model uses Hugging Face '{PRIMARY_MODEL_NAME}'. "
             "Baseline uses Scikit-learn TF-IDF + Logistic Regression."
         ),
     )
@@ -425,7 +425,7 @@ def render_about_tab() -> None:
         3. **Text Preprocessing**: Removes extra whitespace/control chars while preserving punctuation and capitalization.
         4. **Tokenization**: Sub-word chunking (max 512 tokens) for RoBERTa + NLTK sentence/word tokenization.
         5. **Feature Extraction**: Word count, sentence count, average sentence length, variation, and vocabulary richness.
-        6. **Model Processing**: Pretrained RoBERTa (`roberta-base-openai-detector`) or TF-IDF + Logistic Regression baseline.
+        6. **Model Processing**: Pretrained RoBERTa (`praful1/roberta-ai-detector`) or TF-IDF + Logistic Regression baseline.
         7. **Classification**: Softmax probabilities averaged across chunks, with `Uncertain` threshold (default `0.60`).
         8. **Confidence Calculation**: Higher class probability presented as model confidence with calibration warning.
         9. **Result Generation**: Combines scores, summary, and optional SQLite persistence (`USER`, `TEXT_ANALYSIS`, `DETECTION_HISTORY`).
